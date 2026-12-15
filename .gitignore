@@ -5,3 +5,8 @@ uploads/
 database/
 lib/
 invoices/
+chroma_store/
+static/
+**/__pycache__/
+*.py[cod]
+*$py.class

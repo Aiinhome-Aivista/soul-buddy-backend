@@ -17,9 +17,14 @@ GEMINI_API_KEY = "AIzaSyC8vJObb0iCn0fAHXxK7DYxJaqj-DD7Bxo"
 MISTRAL_API_KEY = "IotlgX9OC7gWRj0WqHuT5xdhT1LNkNne"
 MISTRAL_MODEL="mistral-small-latest"
 
-# Choose between: "gemini", "mistral_cloud", "mistral_local"
-ACTIVE_LLM = "mistral_cloud"
+# Choose between: "gemini", "mistral_cloud", "mistral_local", "openrouter"
+ACTIVE_LLM = "openrouter"
 MODEL_NAME = "gemini-2.5-flash"  # for Gemini
+
+# ============ OpenRouter Configuration ============
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "kpi_key")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+OPENROUTER_API_URL = os.getenv("OPENROUTER_API_URL", "https://openrouter.ai/api/v1/chat/completions")
 
 
 # ============ Gemini Configuration ============
@@ -60,7 +65,9 @@ engine = create_engine(MYSQL_URI, pool_recycle=3600, pool_pre_ping=True)
 
 
 # ============ Base URL ============
-BASE_URL = os.getenv("BASE_URL", "https://aivista.co.in/souljuntion")
+# BASE_URL = os.getenv("BASE_URL", "https://aivista.co.in/souljuntion")
+# BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:3004")
+BASE_URL = os.getenv("BASE_URL", "http://10.122.32.45:3004")
 
 # ============ Misc Settings ============
 MAX_SAMPLE_VALUES = int(os.getenv("MAX_SAMPLE_VALUES", "100"))
@@ -70,9 +77,15 @@ MAX_SAMPLE_VALUES = int(os.getenv("MAX_SAMPLE_VALUES", "100"))
 # NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 # NEO4J_PASS = os.getenv("NEO4J_PASS", "Rnpyic2loh-N10dJKWZdnaloP3AJiYPjb7HI1eODTfs")
 
-ARANGO_HOST = os.getenv("ARANGO_HOST", "https://e3850a1afb88.arangodb.cloud:8529")
+# ARANGO_HOST = os.getenv("ARANGO_HOST", "https://e3850a1afb88.arangodb.cloud:8529")
+# ARANGO_USER = os.getenv("ARANGO_USER", "root")
+# ARANGO_PASS = os.getenv("ARANGO_PASS", "RYQdGYKJavDIheMjmbUK")
+# ARANGO_DB = os.getenv("ARANGO_DB", "graph_ai")
+
+
+ARANGO_HOST = os.getenv("ARANGO_HOST", "http://72.61.226.68:8529")
 ARANGO_USER = os.getenv("ARANGO_USER", "root")
-ARANGO_PASS = os.getenv("ARANGO_PASS", "RYQdGYKJavDIheMjmbUK")
+ARANGO_PASS = os.getenv("ARANGO_PASS", "Aiinhome@2026")
 ARANGO_DB = os.getenv("ARANGO_DB", "graph_ai")
 
 # ARANGO created on -- 11/02/2026
